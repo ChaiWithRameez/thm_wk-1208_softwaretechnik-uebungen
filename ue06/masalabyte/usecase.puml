@@ -1,0 +1,52 @@
+@startuml
+title Use-Case-Diagramm — Terminplaner (Beschreibung 1)
+
+left to right direction
+
+actor "Lehrende(r)" as Lehrer
+actor "Studierende(r)" as Student
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" as System {
+  usecase "Sprechstunde anlegen" as UC_Anlegen
+  usecase "Freies Zeitfenster buchen" as UC_Buchen
+  usecase "Auf Warteliste setzen" as UC_Warteliste
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Sprechstunde absagen" as UC_Absagen
+  usecase "Buchung als iCal-Datei\nherunterladen" as UC_ICal
+  usecase "Mit Hochschulkonto anmelden" as UC_Anmelden
+  usecase "Anmeldung prüfen" as UC_Pruefen
+  usecase "Gebuchte Studierende\nbenachrichtigen" as UC_InfoStudenten
+  usecase "Lehrperson benachrichtigen" as UC_InfoLehrperson
+}
+
+Lehrer --> UC_Anlegen : eigene
+Sekretariat --> UC_Anlegen : für betreute\nLehrende
+Student --> UC_Buchen
+Student --> UC_Stornieren
+Student --> UC_ICal
+Lehrer --> UC_Absagen
+
+Anmeldedienst --> UC_Pruefen
+
+UC_Anlegen ..> UC_Anmelden : <<include>>
+UC_Buchen ..> UC_Anmelden : <<include>>
+UC_Stornieren ..> UC_Anmelden : <<include>>
+UC_Absagen ..> UC_Anmelden : <<include>>
+UC_Anmelden ..> UC_Pruefen : <<include>>
+
+UC_Warteliste ..> UC_Buchen : <<extend>>
+note right of UC_Warteliste
+  optional, wenn die Sprechstunde
+  ausgebucht ist
+end note
+
+UC_Stornieren ..> UC_InfoLehrperson : <<include>>
+UC_Absagen ..> UC_InfoStudenten : <<include>>
+
+note bottom of UC_ICal
+  für jede Buchung
+end note
+
+@enduml
