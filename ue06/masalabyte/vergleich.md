@@ -23,7 +23,7 @@
 <!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
      Sie verbessert? -->
 
-- …
+- nach „Zeitfenster noch frei? [nein]“ sind beim Rückweg die Aktionen „Zeitfenster auswählen“ und „Anliegen eintragen“ doppelt modelliert, der Rücksprung geht an `Zeitfenster noch frei?` statt an die Prüfung/Auswahl und es fehlt eine saubere Zusammenführung vom Rückweg.
 
 **Die Änderung um die Warteliste:** …
 
