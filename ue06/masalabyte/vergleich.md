@@ -25,10 +25,7 @@
 
 - nach „Zeitfenster noch frei? [nein]“ sind beim Rückweg die Aktionen „Zeitfenster auswählen“ und „Anliegen eintragen“ doppelt modelliert, der Rücksprung geht an `Zeitfenster noch frei?` statt an die Prüfung/Auswahl und es fehlt eine saubere Zusammenführung vom Rückweg.
 
-**Die Änderung um die Warteliste:** …
-
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+**Die Änderung um die Warteliste:** man sieht im 'git diff', dass der Agent die Ergänzung für den Fall ohne freies Zeitfenster  eingefügt hat, ohne den restlichen Ablauf umzustellen. Die neue Verzweigung sitzt an der passenden Stelle im Ablauf, und der Zweig über die Warteliste geht nach dem Setzen auf die Warteliste in einen eigenen Endknoten.
 
 ## Aufgabe 3 — Klassendiagramm
 
@@ -37,11 +34,11 @@
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachlicher Datentypen | 0 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 3 | 1 |
+| fehlende oder abweichende Multiplizitäten | 1 | 0 |
+| Assoziation statt Komposition | 0 | 0 |
 
 **Was die Regeln behoben haben und was nicht:** …
 
@@ -50,7 +47,9 @@
 <!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
      Abschnitt in Schritt 6. -->
 
-- …
+- Nur fachliche Datentypen (z. B. `Datum`, `Uhrzeit`, `Text`, `Kennung`) verwenden, keine technischen Typen (wie `int`, `string`, `date`)
+- Ausschließlich Klassen, Attribute, Operationen und Beziehungen aus der Beschreibung übernehmen; nichts hinzuerfinden (keine zusätzlichen Oberklassen oder Zusatzattribute)
+- An jedem Ende jeder Beziehung explizite und exakt zum Text passende Multiplizitäten angeben
 
 ## Aufgabe 4 — Zustandsdiagramm
 
