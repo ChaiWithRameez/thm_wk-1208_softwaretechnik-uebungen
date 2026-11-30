@@ -55,11 +55,10 @@
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| Äußerer Startknoten fehlt ([*] --> angeboten) | nicht berechtigt | Beim UML braucht ein zusammengesetzter Zustand keinen separaten äußeren Startpfeil, wenn er bereits einen inneren Initialknoten ([*] --> frei) besitzt und das Zeitfenster nach dem Anlegen direkt frei ist |
-| abgesagt ohne abgesagt --> [*] | nicht berechtigt | In UML-Zustandsdiagrammen zeigt ein Zustand ohne  Übergänge bereits an, dass keine weiteren Zustandswechsel mehr erfolgen; ein `[*]$-Endknoten ist dafür nicht erforderlich |
-| wahrgenommen ohne wahrgenommen --> [*] | nicht berechtigt | Dass sich ein wahrgenommenes Zeitfenster nicht mehr ändert, ist bereits dadurch abgebildet, dass von „wahrgenommen" kein Übergang mehr wegführt. |
-| verfallen ohne verfallen --> [*] | nicht berechtigt | Auch bei verfallen gilt, dass das Fehlen ausgehender Übergänge schon den unveränderlichen Endzustand ausdrückt und kein Verstoß gegen Beschreibung 4 oder UML ist. |
-
+| Kein Startknoten für den gesamten Zustandsautomaten (nur `[*]` innerhalb von `state angeboten`) | nicht berechtigt | Der innere Initialknoten in `angeboten` legt den Einstieg fest, und in meiner Skizze ist kein äußerer Startknoten vorgesehen. |
+| `abgesagt` ist nicht als Endzustand gekennzeichnet (`abgesagt --> [*]` fehlt) | nicht berechtigt | Da von `abgesagt` kein Übergang mehr wegführt, ist die Unveränderlichkeit des Zustands bereits ohne expliziten `[*]$-Endknoten da. |
+| `wahrgenommen` ist nicht als Endzustand gekennzeichnet (`wahrgenommen --> [*]` fehlt) | nicht berechtigt | Ein Zustand ohne ausgehende Übergänge zeigt in der UML bereits an, dass keine weiteren Zustandswechsel mehr erfolgen. |
+| `verfallen` ist nicht als Endzustand gekennzeichnet (`verfallen --> [*]` fehlt) | nicht berechtigt | Auch bei `verfallen` ist durch fehlende ausgehende Kanten schon abgebildet, dass sich der Zustand nicht mehr ändert. |
 
 ## Ein System, vier Sichten
 
@@ -69,15 +68,18 @@
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
-
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
+| Zeitfenster | Use-Case / Ablauf | Aktion | Klasse `Zeitfenster` | Zustände (`frei`, `gebucht`, `gesperrt`, `abgesagt`, `wahrgenommen`, `verfallen`) |
+| Lehrende | Lehrende | Lehrperson / Lehrende | Klasse `Lehrende` | — |
+| Studierende | Studierende | Studierende | Klasse `Studierende` | — |
+| Buchung | Use-Case (buchen / stornieren) | Aktion (buchen / stornieren) | Klasse `Buchung` | Zustand `gebucht` / Übergang `buchen` |
+| Sprechstunde | Use-Case | Ablauf | Klasse `Sprechstunde` | Übergang `Sprechstunde absagen` |
 
 ### Wo passt es nicht zusammen?
 
-- …
+- Im Klassendiagramm steht Zeitfenster als Klasse mit Assoziationen zu Sprechstunde und Buchung, während im Zustandsdiagramm die Zustände (frei, gebucht, gesperrt, abgesagt, wahrgenommen, verfallen) den Lebenszyklus zeigen, aber im Klassendiagramm kein eigener Ort für diese Zustände steckt
+- Vorgänge wie buchen, sperren, freigeben oder Sprechstunde absagen sind im Zustandsdiagramm Übergänge, tauchen aber in den anderen Diagrammen nicht überall gleich als Use-Case oder Aktion auf
+- Rollen wie Lehrende und Studierende kommen als Akteure und Klassen vor, hängen aber in den vier Sichten nicht immer mit denselben Begriffen und Abläufen zusammen
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** [Anzahl] in [Anzahl] Dateien
