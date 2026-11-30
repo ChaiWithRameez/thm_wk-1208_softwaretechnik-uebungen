@@ -25,12 +25,12 @@
 | fehlende oder abweichende Multiplizitäten | 0 | 0 |
 | Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** Schon ohne Regeln gab es 0 Verstöße gegen die Regeln des Datenmodells; meine Regeln (fachliche Datentypen, keine Operationen/Schlüssel, passende Multiplizitäten, Komposition) haben diesen fehlerfreien Stand im zweiten Durchlauf noch einmal abgesichert, sodass auch dort keine Verstöße aufgetreten sind.
+**Was die Regeln behoben haben und was nicht:** Schon ohne Regeln gab es 0 Verstöße gegen die Regeln des Datenmodells; meine Regeln (fachliche Datentypen, keine Schlüssel, passende Multiplizitäten, Komposition) haben diesen fehlerfreien Stand im zweiten Durchlauf noch einmal abgesichert, sodass auch dort keine Verstöße aufgetreten sind.
 
 ### Meine Regeln für Datenmodelle
 
 - Nur fachliche Datentypen (z. B. Datum, Uhrzeit, Text, Kennung) verwenden, keine technischen Typen (wie int, string, date)
-- Klassen, Attribute, Operationen und Beziehungen aus der Beschreibung übernehmen; nichts hinzuerfinden (keine zusätzlichen Oberklassen oder Zusatzattribute)
+- Klassen, Attribute und Beziehungen aus der Beschreibung übernehmen; nichts hinzuerfinden (keine zusätzlichen Oberklassen oder Zusatzattribute)
 - An jedem Ende jeder Beziehung explizite und exakt zum Text passende Multiplizitäten angeben
 
 ## Aufgabe 4 — Zustandsdiagramm
