@@ -21,11 +21,11 @@
 |---|---|---|
 | künstliche Schlüssel | 0 | 0 |
 | technische statt fachlicher Datentypen | 0 | 0 |
-| Erfundenes (Attribute, Klassen, Operationen) | 0 | 0 |
-| fehlende oder abweichende Multiplizitäten | 0 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | 1 |
+| fehlende oder abweichende Multiplizitäten | 0 | 2 |
 | Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** Schon ohne Regeln gab es 0 Verstöße gegen die Regeln des Datenmodells; meine Regeln (fachliche Datentypen, keine Schlüssel, passende Multiplizitäten, Komposition) haben diesen fehlerfreien Stand im zweiten Durchlauf noch einmal abgesichert, sodass auch dort keine Verstöße aufgetreten sind.
+**Was die Regeln behoben haben und was nicht:** Schon ohne Regeln gab es 0 Verstöße gegen die Regeln des Datenmodells; meine Regeln haben diesen fehlerfreien Stand im zweiten Durchlauf nur noch fest abgesichert. Auf meiner Skizze fehlt allerdings noch die Klasse „Sprechstunde“, und bei den Multiplizitäten stehen dort drei Punkte („0...1“, „1...“) statt zwei („0..1“, „1..*“).
 
 ### Meine Regeln für Datenmodelle
 
