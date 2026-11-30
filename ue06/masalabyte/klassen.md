@@ -3,27 +3,34 @@
 ```mermaid
 classDiagram
     class Person
+
     class Hochschulkonto {
-        +kennung : Kennung
+        +Kennung : Kennung
         +name : Name
     }
+
     class Lehrende {
-        +titel : Titel
+        +Titel : Titel
     }
+
     class Studierende {
         +studiengang : Studiengang
     }
+
     class Sprechstunde {
         +datum : Datum
         +beginn : Uhrzeit
         +ende : Uhrzeit
         +ort : Ort
     }
+
     class Zeitfenster
+
     class Buchung {
         +zeitpunkt : Zeitpunkt
         +anliegen : Anliegen
     }
+
     class Sekretariat {
         +bezeichnung : Bezeichnung
         +raum : Raum
