@@ -44,9 +44,6 @@
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
-
 - Nur fachliche Datentypen (z. B. `Datum`, `Uhrzeit`, `Text`, `Kennung`) verwenden, keine technischen Typen (wie `int`, `string`, `date`)
 - Ausschließlich Klassen, Attribute, Operationen und Beziehungen aus der Beschreibung übernehmen; nichts hinzuerfinden (keine zusätzlichen Oberklassen oder Zusatzattribute)
 - An jedem Ende jeder Beziehung explizite und exakt zum Text passende Multiplizitäten angeben
@@ -58,7 +55,11 @@
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Äußerer Startknoten fehlt ([*] --> angeboten) | nicht berechtigt | Beim UML braucht ein zusammengesetzter Zustand keinen separaten äußeren Startpfeil, wenn er bereits einen inneren Initialknoten ([*] --> frei) besitzt und das Zeitfenster nach dem Anlegen direkt frei ist |
+| abgesagt ohne abgesagt --> [*] | nicht berechtigt | In UML-Zustandsdiagrammen zeigt ein Zustand ohne  Übergänge bereits an, dass keine weiteren Zustandswechsel mehr erfolgen; ein `[*]$-Endknoten ist dafür nicht erforderlich |
+| wahrgenommen ohne wahrgenommen --> [*] | nicht berechtigt | Dass sich ein wahrgenommenes Zeitfenster nicht mehr ändert, ist bereits dadurch abgebildet, dass von „wahrgenommen" kein Übergang mehr wegführt. |
+| verfallen ohne verfallen --> [*] | nicht berechtigt | Auch bei verfallen gilt, dass das Fehlen ausgehender Übergänge schon den unveränderlichen Endzustand ausdrückt und kein Verstoß gegen Beschreibung 4 oder UML ist. |
+
 
 ## Ein System, vier Sichten
 
