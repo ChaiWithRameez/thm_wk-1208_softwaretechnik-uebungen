@@ -1,15 +1,6 @@
 # Von Hand und mit dem Agenten — Terminplaner für die THM
 
-<!-- Aufgaben 1 bis 4 des Übungsblatts und „Vor der nächsten Vorlesung“.
-     Ersetzen Sie jedes „…“ durch Ihre Angabe und fügen Sie so viele
-     Zeilen hinzu, wie Sie benötigen. Löschen Sie die Kommentare, sobald
-     Sie fertig sind. -->
-
 ## Aufgabe 1 — Use-Case-Diagramm
-
-<!-- Schritt 5: Was hat der Agent anders gemacht als Sie? Achten Sie auf
-     Erfundenes und Fehlendes, Use-Case oder Schritt, «include» und
-     «extend», den Anmeldedienst. -->
 
 - der Agent ergänzt zusätzliche Notizen/Hinweise (z. B. „für jede Buchung“, „eigene“) und zerlegt Abläufe in mehr Teil-Use-Cases als meine Zeichnung
 - Das „extend“ für die Warteliste ist mit einer Bedingung versehen; bei den „include“-Beziehungen hat der Agent deutlich mehr „include“-Pfeile (vorallem Richtung Anmeldung) gesetzt als ich auf dem Papier.
@@ -50,9 +41,6 @@
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
-
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
 | Kein Startknoten für den gesamten Zustandsautomaten (nur `[*]` innerhalb von `state angeboten`) | nicht berechtigt | Der innere Initialknoten in `angeboten` legt den Einstieg fest, und in meiner Skizze ist kein äußerer Startknoten vorgesehen. |
@@ -62,13 +50,11 @@
 
 ## Ein System, vier Sichten
 
-<!-- Vor der nächsten Vorlesung. -->
-
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| Zeitfenster | Use-Case / Ablauf | Aktion | Klasse `Zeitfenster` | Zustände (`frei`, `gebucht`, `gesperrt`, `abgesagt`, `wahrgenommen`, `verfallen`) |
+| Zeitfenster | Use-Case / Ablauf | Aktion | Klasse `Zeitfenster` | Zustände (`frei`, `gebucht`, `gesperrt`, `abgesagt`, `wahrgenommen` `verfallen`) |
 | Lehrende | Lehrende | Lehrperson / Lehrende | Klasse `Lehrende` | — |
 | Studierende | Studierende | Studierende | Klasse `Studierende` | — |
 | Buchung | Use-Case (buchen / stornieren) | Aktion (buchen / stornieren) | Klasse `Buchung` | Zustand `gebucht` / Übergang `buchen` |
