@@ -8,7 +8,6 @@
 **Meine Korrektur in `usecase.puml`:** 
 - Ich habe den Use-Case „Zeitfenster in 15-Minuten-Blöcke unterteilen“ („UC_Zeitfenster“) mit der zugehörigen „<<include>>“-Beziehung im PlantUML-Text entfernt, weil das Aufteilen in 15-Minuten-Fenster ein interner Schritt beim Anlegen einer Sprechstunde ist ist und keinen eigenen Use-Case darstellt.
 
-
 ## Aufgabe 2 — Aktivitätsdiagramm
 
 - im ersten Entwurf des Agenten fehlte nach der Prüfung die Aktion „Buchung eintragen“ aus Beschreibung 2; diese habe ich vor der Gabelung ergänzt.
