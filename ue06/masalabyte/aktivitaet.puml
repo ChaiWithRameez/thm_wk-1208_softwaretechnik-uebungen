@@ -22,8 +22,6 @@ repeat
 repeat while (Zeitfenster noch frei?) is (nein)
 -> ja;
 
-:Buchung eintragen;
-
 fork
   :Bestätigung mit iCal-Datei\nan Studentin senden;
 fork again
@@ -32,7 +30,6 @@ fork again
   :Zeitfenster als gebucht vermerken;
 end fork
 
-:Buchung abgeschlossen;
 stop
 
 @enduml
