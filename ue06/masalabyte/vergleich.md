@@ -15,6 +15,10 @@
 - die Bedingung der Anmelde-Verzweigung „Bereits angemeldet?“ wurde an die Handzeichnung angepasst, sodass der nein-Zweig zu „Mit Hochschulkonto anmelden“ führt und beide Pfade danach wieder zusammengeführt werden
 - die drei parallelen Aktionen nach dem Eintragen der Buchung sind über fork und end fork dargestellt
 
+**Die Änderung um die Warteliste:** 
+
+Aktuell ist die Warteliste im Aktivitätsdiagramm noch nicht eingebaut; wenn ein Zeitfenster schon vergeben ist, springt der Ablauf direkt zur Auswahl der freien Zeitfenster zurück. Wenn die Warteliste ergänzt wird, darf nur diese zusätzliche Verzweigung dazukommen und der restliche Ablauf muss unverändert bleiben.
+
 ## Aufgabe 3 — Klassendiagramm
 
 | Verstoß | ohne Regeln | mit Regeln |
@@ -63,4 +67,4 @@
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** [19] in [7] Dateien
+**Stellen:** [46] in [5] Dateien
