@@ -67,4 +67,4 @@ Aktuell ist die Warteliste im Aktivitätsdiagramm noch nicht eingebaut; wenn ein
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** [46] in [5] Dateien
+**Stellen:** [46] in [6] Dateien
