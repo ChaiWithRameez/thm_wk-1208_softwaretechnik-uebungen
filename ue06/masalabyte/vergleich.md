@@ -21,16 +21,17 @@
 |---|---|---|
 | künstliche Schlüssel | 0 | 0 |
 | technische statt fachlicher Datentypen | 0 | 0 |
-| Erfundenes (Attribute, Klassen, Operationen) | 0 | 1 |
-| fehlende oder abweichende Multiplizitäten | 0 | 2 |
+| Erfundenes (Attribute, Klassen, Operationen) | 1 | 1 |
+| fehlende oder abweichende Multiplizitäten | 1 | 1 |
 | Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** Schon ohne Regeln gab es 0 Verstöße gegen die Regeln des Datenmodells; meine Regeln haben diesen fehlerfreien Stand im zweiten Durchlauf nur noch fest abgesichert. Auf meiner Skizze fehlt allerdings noch die Klasse „Sprechstunde“, und bei den Multiplizitäten stehen dort drei Punkte („0...1“, „1...“) statt zwei („0..1“, „1..*“).
+**Was die Regeln behoben haben und was nicht:** Künstliche Schlüssel, technische Datentypen und fehlende Kompositionen gab es in beiden Durchläufen nicht („0“). Geblieben sind Abweichungen beim Attribut („+beginn : Beginn“ vs. „+beginn : Uhrzeit“ bzw. „+titel“ statt „+Titel“), bei den Multiplizitäten („1...*“ / „0...1“ auf dem Foto) und die gedrehte Beziehung „wird betreut von“ statt „betreut“ zwischen „Sekretariat“ und „Lehrende“ teils durch ungenaue Regeln, teils vom Agenten übergangen
 
 ### Meine Regeln für Datenmodelle
 
-- Nur fachliche Datentypen (z. B. Datum, Uhrzeit, Text, Kennung) verwenden, keine technischen Typen (wie int, string, date)
-- Klassen, Attribute und Beziehungen aus der Beschreibung übernehmen; nichts hinzuerfinden (keine zusätzlichen Oberklassen oder Zusatzattribute)
+- Nur fachliche Datentypen (z. B. Datum, Uhrzeit, Text, Kennung) statt technische Typen (int, string, date) nutzen
+- Nur Klassen, Attribute und Beziehungen aus Beschreibung und Foto übernehmen; keine eigenen Klassen, Attribute oder Operationen hinzufügen
+- Beziehungsnamen, -richtungen und Multiplizitäten an jedem Ende exakt zur Beschreibung passend übernehmen
 - An jedem Ende jeder Beziehung explizite und exakt zum Text passende Multiplizitäten angeben
 
 ## Aufgabe 4 — Zustandsdiagramm
