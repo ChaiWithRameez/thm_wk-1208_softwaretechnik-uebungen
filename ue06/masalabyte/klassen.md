@@ -5,12 +5,12 @@ classDiagram
     class Person
 
     class Hochschulkonto {
-        +Kennung : Kennung
+        +kennung : Kennung
         +name : Name
     }
 
     class Lehrende {
-        +Titel : Titel
+        +titel : Titel
     }
 
     class Studierende {
